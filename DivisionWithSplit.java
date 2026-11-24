@@ -28,6 +28,8 @@ class DivisionWithSplit implements Division {
         this.split_at = split_at;
         this.rounds_before_split = before_split;
         this.rounds_after_split = after_split;
+        this.competitionHistory = new java.util.ArrayList<>();
+        this.league = new SimpleLeague();
     }
 
     public void setId(String id) { this.id = id; }
@@ -55,6 +57,43 @@ class DivisionWithSplit implements Division {
 
     public void simulateSeason() {
         league.simulate();
+    }
+
+    public void simulate() {
+        simulateSeason();
+    }
+
+    public List<String> getTeams() {
+        return league != null ? league.getTeams() : new java.util.ArrayList<>();
+    }
+
+    public boolean isTeamInLeague(String team_id) {
+        return league != null && league.getTeams().contains(team_id);
+    }
+
+    public List<String> getPromotedTeams() {
+        List<String> promoted = new java.util.ArrayList<>();
+        for (int i = 1; i <= this.promotion_places; i++) {
+            promoted.add(getTeamAtRank(i));
+        }
+        return promoted;
+    }
+
+    public List<String> getRelegatedTeams() {
+        List<String> demoted = new java.util.ArrayList<>();
+        int size = getTeams().size();
+        for (int i = size; i > size - this.relegation_places; i--) {
+            demoted.add(getTeamAtRank(i));
+        }
+        return demoted;
+    }
+
+    public void showCompetitionHistory() {
+        System.out.println(this.getName());
+    }
+
+    public String getTeamAtRank(int rank) {
+        return league != null ? league.getTeamAtRank(rank) : null;
     }
 
     public void setupPlayoffs() {

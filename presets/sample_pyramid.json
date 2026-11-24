@@ -1,0 +1,57 @@
+{
+  "name": "English Football Pyramid",
+  "tiers": [
+    {
+      "level": 1,
+      "autoPromote": 0,
+      "playoffPromote": 0,
+      "autoRelegate": 2,
+      "playoffRelegate": 1,
+      "leagues": [
+        {
+          "id": "prem",
+          "name": "Premier Division",
+          "tier": 1,
+          "format": "RoundRobin",
+          "formatParams": {
+            "doubleRound": true
+          },
+          "teams": [
+            {"id": "ARS", "name": "Arsenal", "region": "London", "tier": 1},
+            {"id": "MCI", "name": "Manchester City", "region": "North", "tier": 1},
+            {"id": "LIV", "name": "Liverpool", "region": "North", "tier": 1},
+            {"id": "CHE", "name": "Chelsea", "region": "London", "tier": 1},
+            {"id": "TOT", "name": "Tottenham", "region": "London", "tier": 1},
+            {"id": "NEW", "name": "Newcastle United", "region": "North", "tier": 1}
+          ]
+        }
+      ]
+    },
+    {
+      "level": 2,
+      "autoPromote": 2,
+      "playoffPromote": 1,
+      "autoRelegate": 0,
+      "playoffRelegate": 0,
+      "leagues": [
+        {
+          "id": "champ",
+          "name": "Championship",
+          "tier": 2,
+          "format": "RoundRobin",
+          "formatParams": {
+            "doubleRound": true
+          },
+          "teams": [
+            {"id": "LEI", "name": "Leicester City", "region": "Midlands", "tier": 2},
+            {"id": "LEE", "name": "Leeds United", "region": "North", "tier": 2},
+            {"id": "SOU", "name": "Southampton", "region": "South", "tier": 2},
+            {"id": "NOR", "name": "Norwich City", "region": "East", "tier": 2},
+            {"id": "WBA", "name": "West Brom", "region": "Midlands", "tier": 2},
+            {"id": "MID", "name": "Middlesbrough", "region": "North", "tier": 2}
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,66 @@
+{
+  "name": "Regional System Pyramid",
+  "tiers": [
+    {
+      "level": 1,
+      "autoPromote": 0,
+      "playoffPromote": 0,
+      "autoRelegate": 2,
+      "playoffRelegate": 0,
+      "leagues": [
+        {
+          "id": "nat_league",
+          "name": "National Premier",
+          "tier": 1,
+          "format": "RoundRobin",
+          "formatParams": {
+            "doubleRound": true
+          },
+          "teams": [
+            {"id": "N1", "name": "Capital City", "region": "South", "tier": 1},
+            {"id": "N2", "name": "Harbor FC", "region": "South", "tier": 1},
+            {"id": "N3", "name": "Metro Stars", "region": "North", "tier": 1},
+            {"id": "N4", "name": "Highland United", "region": "North", "tier": 1}
+          ]
+        }
+      ]
+    },
+    {
+      "level": 2,
+      "autoPromote": 1,
+      "playoffPromote": 0,
+      "autoRelegate": 0,
+      "playoffRelegate": 0,
+      "leagues": [
+        {
+          "id": "reg_north",
+          "name": "North Regional League",
+          "tier": 2,
+          "format": "RoundRobin",
+          "formatParams": {
+            "doubleRound": false
+          },
+          "teams": [
+            {"id": "RN1", "name": "North Coast", "region": "North", "tier": 2},
+            {"id": "RN2", "name": "Valley Rovers", "region": "North", "tier": 2},
+            {"id": "RN3", "name": "River City", "region": "North", "tier": 2}
+          ]
+        },
+        {
+          "id": "reg_south",
+          "name": "South Regional League",
+          "tier": 2,
+          "format": "RoundRobin",
+          "formatParams": {
+            "doubleRound": false
+          },
+          "teams": [
+            {"id": "RS1", "name": "South Bay", "region": "South", "tier": 2},
+            {"id": "RS2", "name": "Oceanic SC", "region": "South", "tier": 2},
+            {"id": "RS3", "name": "Portsmouth Villa", "region": "South", "tier": 2}
+          ]
+        }
+      ]
+    }
+  ]
+}
