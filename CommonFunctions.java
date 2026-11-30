@@ -442,7 +442,12 @@ public class CommonFunctions {
     }
 
     public static Division createDivision(Setups.Division_Setup div_setup, Nation nation) {
-        if (div_setup.type == LeagueStructure.DivisionType.CUSTOM) {
+        if (div_setup.type == LeagueStructure.DivisionType.FORMAT || div_setup.format != null) {
+            FormatDivision div = new FormatDivision(div_setup.name, div_setup.level, div_setup.num_prom,
+                    div_setup.num_rel, div_setup.strength, nation.getId(), div_setup.format);
+            populateDivisionTeams(div, div_setup, nation);
+            return div;
+        } else if (div_setup.type == LeagueStructure.DivisionType.CUSTOM) {
             if (nation.getName().equals("United States")) {
                 MajorLeague ml = new MajorLeague();
                 List<Setups.Club_Setup> club_sets = Setups.getClubSetups(nation.getName(), div_setup.level);
@@ -453,21 +458,21 @@ public class CommonFunctions {
         } else if (div_setup.type == LeagueStructure.DivisionType.BASIC) {
             DomesticDivision div = new DomesticDivision(div_setup.name, div_setup.level, div_setup.num_prom,
                     div_setup.num_rel, div_setup.strength, nation.getId());
-            List<Setups.Club_Setup> club_sets = Setups.getClubSetups(nation.getName(), div_setup.level);
-            if (club_sets == null)
-                System.out.println("CLUB SETS IS NULL");
-            // System.out.println(club_sets.size());
-            int set_club = div_setup.num_teams;
-            if (club_sets.size() <= div_setup.num_teams)
-                set_club = club_sets.size();
-            // int set_club = club_sets.size() <= div_setup.num_teams ? club_sets.size() :
-            // div_setup.num_teams;
-            int rnd_club = div_setup.num_teams - set_club;
-            List<String> ids = generateSetClub(club_sets, set_club, nation);
-            ids.addAll(generateRandomClub(rnd_club, div_setup.strength, div_setup.level, nation));
-            div.setTeams(ids);
+            populateDivisionTeams(div, div_setup, nation);
             return div;
         }
         return new DomesticDivision("League", 0, 0, 0, 0, 0);
+    }
+
+    private static void populateDivisionTeams(Division div, Setups.Division_Setup div_setup, Nation nation) {
+        List<Setups.Club_Setup> club_sets = Setups.getClubSetups(nation.getName(), div_setup.level);
+        if (club_sets == null) {
+            club_sets = new ArrayList<>();
+        }
+        int set_club = Math.min(club_sets.size(), div_setup.num_teams);
+        int rnd_club = div_setup.num_teams - set_club;
+        List<String> ids = generateSetClub(club_sets, set_club, nation);
+        ids.addAll(generateRandomClub(rnd_club, div_setup.strength, div_setup.level, nation));
+        div.setTeams(ids);
     }
 }

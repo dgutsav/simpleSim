@@ -180,6 +180,12 @@ public class Sim {
         return null;
     }
 
+    public static void addNation(Nation nation) {
+        if (nation != null) {
+            nations.put(nation.getId(), nation);
+        }
+    }
+
     public static Cup getCup(String id) {
         if (cups.containsKey(id)) {
             return cups.get(id);

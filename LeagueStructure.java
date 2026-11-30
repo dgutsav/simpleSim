@@ -5,7 +5,8 @@ import java.util.Map;
 class LeagueStructure {
     enum DivisionType {
         BASIC,
-        CUSTOM
+        CUSTOM,
+        FORMAT
     }
     private Map<Integer, Division> divisions;
     private int nation_id;
@@ -26,6 +27,10 @@ class LeagueStructure {
 
     public void setDivisions(Map<Integer, Division> divisions) {
         this.divisions = divisions;
+    }
+
+    public void addDivision(int level, Division division) {
+        this.divisions.put(level, division);
     }
 
     public void setNation(int nation) { this.nation_id = nation; }

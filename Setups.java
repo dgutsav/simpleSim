@@ -49,9 +49,20 @@ public class Setups {
         int num_prom;
         int num_rel;
         int strength;
+        leaguesystem.Format format;
 
         public Division_Setup(String name, int level, int num_teams, int num_prom, int num_rel, int strength,
                 LeagueStructure.DivisionType type) {
+            this(name, level, num_teams, num_prom, num_rel, strength, type, null);
+        }
+
+        public Division_Setup(String name, int level, int num_teams, int num_prom, int num_rel, int strength,
+                leaguesystem.Format format) {
+            this(name, level, num_teams, num_prom, num_rel, strength, LeagueStructure.DivisionType.FORMAT, format);
+        }
+
+        public Division_Setup(String name, int level, int num_teams, int num_prom, int num_rel, int strength,
+                LeagueStructure.DivisionType type, leaguesystem.Format format) {
             this.name = name;
             this.level = level;
             this.num_teams = num_teams;
@@ -59,6 +70,7 @@ public class Setups {
             this.num_rel = num_rel;
             this.strength = strength;
             this.type = type;
+            this.format = format;
         }
     }
 
